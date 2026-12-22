@@ -1,0 +1,23 @@
+method,kind,cells,right,wrong,withheld,vendors
+evidence,decimal slip,669,669,0,0,3
+evidence,future row,2690,2678,4,8,3
+evidence,shared future row,2462,2446,0,16,3
+evidence,shared nudge,668,407,0,261,3
+evidence,small nudge,648,579,0,69,3
+evidence,stale row,2653,2633,0,20,3
+evidence,swapped digits,652,590,0,62,3
+evidence,untouched cells blamed,606118,0,0,0,3
+majority,decimal slip,669,669,0,0,3
+majority,future row,2690,2690,0,0,3
+majority,shared future row,2462,0,2462,0,3
+majority,shared nudge,668,0,668,0,3
+majority,small nudge,648,648,0,0,3
+majority,stale row,2653,2653,0,0,3
+majority,swapped digits,652,652,0,0,3
+majority,untouched cells blamed,606118,0,0,0,3
+evidence,decimal slip,1467,1467,0,0,2
+evidence,future row,5971,5863,16,92,2
+evidence,small nudge,1517,763,0,754,2
+evidence,stale row,5489,5428,12,49,2
+evidence,swapped digits,1481,937,0,544,2
+evidence,untouched cells blamed,969483,0,1,0,2

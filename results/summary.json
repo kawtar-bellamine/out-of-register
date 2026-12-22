@@ -1,0 +1,1166 @@
+{
+ "period": [
+  "2013-02-08",
+  "2017-03-31"
+ ],
+ "rows": {
+  "kaggle": 619040,
+  "google": 93612,
+  "yahoo": 10848306
+ },
+ "identity": {
+  "symbols": 505,
+  "other_ticker": 11,
+  "no_match": [
+   "BF.B",
+   "BRK.B",
+   "UA"
+  ],
+  "weakest_match": 0.804,
+  "strongest_non_match": 0.143,
+  "share_histogram": [
+   [
+    1.0,
+    25
+   ],
+   [
+    2.0,
+    12
+   ],
+   [
+    5.0,
+    1
+   ],
+   [
+    11.0,
+    1
+   ],
+   [
+    12.0,
+    5
+   ],
+   [
+    13.0,
+    14
+   ],
+   [
+    14.0,
+    22
+   ],
+   [
+    15.0,
+    20
+   ],
+   [
+    16.0,
+    38
+   ],
+   [
+    17.0,
+    64
+   ],
+   [
+    18.0,
+    276
+   ],
+   [
+    19.0,
+    7766
+   ]
+  ]
+ },
+ "levels": {
+  "steps": 52,
+  "symbols": 50,
+  "unsettled": [
+   {
+    "sym": "JCI",
+    "settled": 0.6867816091954023,
+    "days": 1044
+   },
+   {
+    "sym": "NEE",
+    "settled": 0.8502879078694817,
+    "days": 1042
+   },
+   {
+    "sym": "UA",
+    "settled": 0.3172690763052209,
+    "days": 249
+   }
+  ]
+ },
+ "moved": {
+  "rows": 701,
+  "symbols": 338,
+  "days": 47,
+  "from_future": 701,
+  "from_past": 0,
+  "yahoo_rows": 0,
+  "volume_agrees": 0.9686,
+  "offsets": [
+   [
+    1,
+    365
+   ],
+   [
+    2,
+    26
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    5,
+    77
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    8,
+    2
+   ],
+   [
+    9,
+    156
+   ],
+   [
+    10,
+    41
+   ],
+   [
+    11,
+    1
+   ],
+   [
+    13,
+    1
+   ],
+   [
+    14,
+    1
+   ],
+   [
+    19,
+    1
+   ],
+   [
+    20,
+    2
+   ],
+   [
+    22,
+    4
+   ],
+   [
+    24,
+    1
+   ],
+   [
+    27,
+    2
+   ],
+   [
+    44,
+    1
+   ],
+   [
+    56,
+    1
+   ],
+   [
+    81,
+    1
+   ],
+   [
+    86,
+    1
+   ]
+  ],
+  "by_day": [
+   [
+    "2014-08-01",
+    1,
+    211
+   ],
+   [
+    "2014-10-30",
+    9,
+    156
+   ],
+   [
+    "2014-07-17",
+    1,
+    103
+   ],
+   [
+    "2014-10-29",
+    5,
+    59
+   ],
+   [
+    "2014-10-30",
+    10,
+    35
+   ],
+   [
+    "2014-07-28",
+    2,
+    18
+   ],
+   [
+    "2014-08-26",
+    5,
+    18
+   ],
+   [
+    "2014-12-08",
+    1,
+    16
+   ]
+  ],
+  "after_yahoo_ends": [
+   [
+    "AMZN",
+    "2017-08-01",
+    "2017-08-07",
+    4
+   ],
+   [
+    "AXP",
+    "2017-08-01",
+    "2017-08-04",
+    3
+   ],
+   [
+    "CVX",
+    "2017-08-01",
+    "2017-08-07",
+    4
+   ],
+   [
+    "HD",
+    "2017-08-01",
+    "2017-08-02",
+    1
+   ],
+   [
+    "IBM",
+    "2017-08-01",
+    "2017-08-04",
+    3
+   ],
+   [
+    "INTC",
+    "2017-08-01",
+    "2017-08-07",
+    4
+   ],
+   [
+    "JNJ",
+    "2017-08-22",
+    "2017-08-29",
+    5
+   ],
+   [
+    "KO",
+    "2017-08-01",
+    "2017-08-02",
+    1
+   ],
+   [
+    "MMM",
+    "2017-08-01",
+    "2017-08-04",
+    3
+   ],
+   [
+    "MRK",
+    "2017-08-01",
+    "2017-08-02",
+    1
+   ]
+  ],
+  "self_repeats": 433
+ },
+ "witness": {
+  "odd_one_out": [
+   {
+    "field": "open",
+    "cells": 31307,
+    "yahoo": 158,
+    "google": 192,
+    "kaggle": 97,
+    "all_differ": 0
+   },
+   {
+    "field": "high",
+    "cells": 31307,
+    "yahoo": 24,
+    "google": 2,
+    "kaggle": 30,
+    "all_differ": 0
+   },
+   {
+    "field": "low",
+    "cells": 31307,
+    "yahoo": 35,
+    "google": 5,
+    "kaggle": 29,
+    "all_differ": 1
+   },
+   {
+    "field": "close",
+    "cells": 31307,
+    "yahoo": 2,
+    "google": 0,
+    "kaggle": 28,
+    "all_differ": 0
+   }
+  ],
+  "hat": {
+   "days": 31307,
+   "identical_to_the_share": {
+    "google=kaggle": 0.6995560098380554,
+    "yahoo=google": 0.003449707733094835,
+    "yahoo=kaggle": 0.003130290350400869
+   },
+   "identical_to_the_hundred": {
+    "google=kaggle": 0.701696106302105,
+    "yahoo=google": 0.3263487398984253,
+    "yahoo=kaggle": 0.3119749576771968
+   },
+   "noise_pct": {
+    "yahoo": 0.950366690642643,
+    "google": null,
+    "kaggle": 0.4781577474263605
+   },
+   "pair_spread_pct": {
+    "yahoo-google": 0.8538412480234365,
+    "yahoo-kaggle": 1.0638757813329995,
+    "google-kaggle": 0.2334156412218803
+   }
+  },
+  "open_outside_bar": {
+   "cases": 114,
+   "yahoo_impossible": 0,
+   "google_impossible": 0
+  },
+  "three_vendor_rows": 31307
+ },
+ "arbitration": {
+  "rows": 506208,
+  "symbols": 495,
+  "cells": 2024832,
+  "naive": 112460,
+  "naive_all": 116465,
+  "disputed": 6224,
+  "settled": 3049,
+  "undecided": 3175,
+  "verdicts": [
+   [
+    "undecided",
+    null,
+    3175
+   ],
+   [
+    "moved",
+    "kaggle",
+    2757
+   ],
+   [
+    "outvoted",
+    "google",
+    195
+   ],
+   [
+    "outvoted",
+    "kaggle",
+    82
+   ],
+   [
+    "impossible",
+    "kaggle",
+    9
+   ],
+   [
+    "impossible",
+    "google",
+    5
+   ],
+   [
+    "impossible",
+    "yahoo",
+    1
+   ]
+  ],
+  "undecided_by_field": [
+   [
+    "open",
+    2223
+   ],
+   [
+    "low",
+    417
+   ],
+   [
+    "high",
+    400
+   ],
+   [
+    "close",
+    135
+   ]
+  ],
+  "undecided_top_days": [
+   [
+    "2015-09-02",
+    "open",
+    251
+   ],
+   [
+    "2017-02-09",
+    "open",
+    206
+   ],
+   [
+    "2015-01-15",
+    "open",
+    167
+   ],
+   [
+    "2015-03-02",
+    "open",
+    161
+   ],
+   [
+    "2015-08-24",
+    "high",
+    108
+   ],
+   [
+    "2016-08-30",
+    "open",
+    85
+   ]
+  ],
+  "quarantined_rows": 2506
+ },
+ "bench": {
+  "three": [
+   {
+    "method": "evidence",
+    "kind": "decimal slip",
+    "cells": 669,
+    "right": 669,
+    "wrong": 0,
+    "withheld": 0
+   },
+   {
+    "method": "evidence",
+    "kind": "future row",
+    "cells": 2690,
+    "right": 2678,
+    "wrong": 4,
+    "withheld": 8
+   },
+   {
+    "method": "evidence",
+    "kind": "shared future row",
+    "cells": 2462,
+    "right": 2446,
+    "wrong": 0,
+    "withheld": 16
+   },
+   {
+    "method": "evidence",
+    "kind": "shared nudge",
+    "cells": 668,
+    "right": 407,
+    "wrong": 0,
+    "withheld": 261
+   },
+   {
+    "method": "evidence",
+    "kind": "small nudge",
+    "cells": 648,
+    "right": 579,
+    "wrong": 0,
+    "withheld": 69
+   },
+   {
+    "method": "evidence",
+    "kind": "stale row",
+    "cells": 2653,
+    "right": 2633,
+    "wrong": 0,
+    "withheld": 20
+   },
+   {
+    "method": "evidence",
+    "kind": "swapped digits",
+    "cells": 652,
+    "right": 590,
+    "wrong": 0,
+    "withheld": 62
+   },
+   {
+    "method": "evidence",
+    "kind": "untouched cells blamed",
+    "cells": 606118,
+    "right": 0,
+    "wrong": 0,
+    "withheld": 0
+   },
+   {
+    "method": "majority",
+    "kind": "decimal slip",
+    "cells": 669,
+    "right": 669,
+    "wrong": 0,
+    "withheld": 0
+   },
+   {
+    "method": "majority",
+    "kind": "future row",
+    "cells": 2690,
+    "right": 2690,
+    "wrong": 0,
+    "withheld": 0
+   },
+   {
+    "method": "majority",
+    "kind": "shared future row",
+    "cells": 2462,
+    "right": 0,
+    "wrong": 2462,
+    "withheld": 0
+   },
+   {
+    "method": "majority",
+    "kind": "shared nudge",
+    "cells": 668,
+    "right": 0,
+    "wrong": 668,
+    "withheld": 0
+   },
+   {
+    "method": "majority",
+    "kind": "small nudge",
+    "cells": 648,
+    "right": 648,
+    "wrong": 0,
+    "withheld": 0
+   },
+   {
+    "method": "majority",
+    "kind": "stale row",
+    "cells": 2653,
+    "right": 2653,
+    "wrong": 0,
+    "withheld": 0
+   },
+   {
+    "method": "majority",
+    "kind": "swapped digits",
+    "cells": 652,
+    "right": 652,
+    "wrong": 0,
+    "withheld": 0
+   },
+   {
+    "method": "majority",
+    "kind": "untouched cells blamed",
+    "cells": 606118,
+    "right": 0,
+    "wrong": 0,
+    "withheld": 0
+   }
+  ],
+  "two": [
+   {
+    "method": "evidence",
+    "kind": "decimal slip",
+    "cells": 1467,
+    "right": 1467,
+    "wrong": 0,
+    "withheld": 0
+   },
+   {
+    "method": "evidence",
+    "kind": "future row",
+    "cells": 5971,
+    "right": 5863,
+    "wrong": 16,
+    "withheld": 92
+   },
+   {
+    "method": "evidence",
+    "kind": "small nudge",
+    "cells": 1517,
+    "right": 763,
+    "wrong": 0,
+    "withheld": 754
+   },
+   {
+    "method": "evidence",
+    "kind": "stale row",
+    "cells": 5489,
+    "right": 5428,
+    "wrong": 12,
+    "withheld": 49
+   },
+   {
+    "method": "evidence",
+    "kind": "swapped digits",
+    "cells": 1481,
+    "right": 937,
+    "wrong": 0,
+    "withheld": 544
+   },
+   {
+    "method": "evidence",
+    "kind": "untouched cells blamed",
+    "cells": 969483,
+    "right": 0,
+    "wrong": 1,
+    "withheld": 0
+   }
+  ],
+  "rows_three": 30828,
+  "rows_two": 123176,
+  "seeds": 5
+ },
+ "cost": {
+  "days": 1042,
+  "mean_raw": -0.012336472242674515,
+  "mean_gold": -0.013217643330733551,
+  "worst": [
+   [
+    "2014-08-01",
+    0.074,
+    -0.256
+   ],
+   [
+    "2014-10-30",
+    -0.04,
+    -0.305
+   ],
+   [
+    "2014-07-17",
+    -0.046,
+    -0.181
+   ],
+   [
+    "2014-07-29",
+    0.085,
+    0.164
+   ],
+   [
+    "2014-08-04",
+    -0.063,
+    -0.137
+   ]
+  ]
+ },
+ "revisions": {
+  "rows": 2985420,
+  "price": 254,
+  "volume": 99545,
+  "volume_1pct": 35391,
+  "months": [
+   {
+    "month": "2015-03",
+    "rows": 42194,
+    "price": 6,
+    "vol": 1434,
+    "vol1": 544
+   },
+   {
+    "month": "2015-04",
+    "rows": 126643,
+    "price": 4,
+    "vol": 402,
+    "vol1": 112
+   },
+   {
+    "month": "2015-05",
+    "rows": 120770,
+    "price": 14,
+    "vol": 1389,
+    "vol1": 469
+   },
+   {
+    "month": "2015-06",
+    "rows": 121180,
+    "price": 14,
+    "vol": 1102,
+    "vol1": 551
+   },
+   {
+    "month": "2015-07",
+    "rows": 134145,
+    "price": 4,
+    "vol": 774,
+    "vol1": 295
+   },
+   {
+    "month": "2015-08",
+    "rows": 128342,
+    "price": 5,
+    "vol": 1098,
+    "vol1": 336
+   },
+   {
+    "month": "2015-09",
+    "rows": 127630,
+    "price": 11,
+    "vol": 1478,
+    "vol1": 665
+   },
+   {
+    "month": "2015-10",
+    "rows": 133484,
+    "price": 5,
+    "vol": 980,
+    "vol1": 424
+   },
+   {
+    "month": "2015-11",
+    "rows": 116003,
+    "price": 5,
+    "vol": 1076,
+    "vol1": 514
+   },
+   {
+    "month": "2015-12",
+    "rows": 133936,
+    "price": 16,
+    "vol": 3241,
+    "vol1": 1347
+   },
+   {
+    "month": "2016-01",
+    "rows": 114992,
+    "price": 14,
+    "vol": 3175,
+    "vol1": 989
+   },
+   {
+    "month": "2016-02",
+    "rows": 121236,
+    "price": 5,
+    "vol": 996,
+    "vol1": 415
+   },
+   {
+    "month": "2016-03",
+    "rows": 133006,
+    "price": 6,
+    "vol": 1587,
+    "vol1": 611
+   },
+   {
+    "month": "2016-04",
+    "rows": 126754,
+    "price": 13,
+    "vol": 2684,
+    "vol1": 837
+   },
+   {
+    "month": "2016-05",
+    "rows": 126694,
+    "price": 14,
+    "vol": 1601,
+    "vol1": 593
+   },
+   {
+    "month": "2016-06",
+    "rows": 132575,
+    "price": 23,
+    "vol": 6877,
+    "vol1": 2820
+   },
+   {
+    "month": "2016-07",
+    "rows": 120405,
+    "price": 7,
+    "vol": 10596,
+    "vol1": 3748
+   },
+   {
+    "month": "2016-08",
+    "rows": 122504,
+    "price": 16,
+    "vol": 15090,
+    "vol1": 5379
+   },
+   {
+    "month": "2016-09",
+    "rows": 109372,
+    "price": 13,
+    "vol": 14245,
+    "vol1": 5429
+   },
+   {
+    "month": "2016-10",
+    "rows": 113980,
+    "price": 31,
+    "vol": 15699,
+    "vol1": 4719
+   },
+   {
+    "month": "2016-11",
+    "rows": 106299,
+    "price": 9,
+    "vol": 2475,
+    "vol1": 594
+   },
+   {
+    "month": "2016-12",
+    "rows": 119917,
+    "price": 6,
+    "vol": 2130,
+    "vol1": 917
+   },
+   {
+    "month": "2017-01",
+    "rows": 119764,
+    "price": 5,
+    "vol": 3272,
+    "vol1": 1027
+   },
+   {
+    "month": "2017-02",
+    "rows": 113949,
+    "price": 2,
+    "vol": 3251,
+    "vol1": 969
+   },
+   {
+    "month": "2017-03",
+    "rows": 119646,
+    "price": 6,
+    "vol": 2893,
+    "vol1": 1087
+   }
+  ]
+ },
+ "lag": {
+  "10-Q": {
+   "n": 23282,
+   "p5": 27.0,
+   "median": 37.0,
+   "p95": 45.0,
+   "hist": [
+    [
+     12,
+     3
+    ],
+    [
+     15,
+     27
+    ],
+    [
+     18,
+     99
+    ],
+    [
+     21,
+     364
+    ],
+    [
+     24,
+     630
+    ],
+    [
+     27,
+     2037
+    ],
+    [
+     30,
+     1779
+    ],
+    [
+     33,
+     4432
+    ],
+    [
+     36,
+     5355
+    ],
+    [
+     39,
+     5412
+    ],
+    [
+     42,
+     1580
+    ],
+    [
+     45,
+     1329
+    ],
+    [
+     48,
+     75
+    ],
+    [
+     51,
+     37
+    ],
+    [
+     54,
+     17
+    ],
+    [
+     57,
+     5
+    ],
+    [
+     60,
+     1
+    ],
+    [
+     63,
+     16
+    ],
+    [
+     66,
+     7
+    ],
+    [
+     69,
+     10
+    ],
+    [
+     72,
+     12
+    ],
+    [
+     75,
+     4
+    ],
+    [
+     78,
+     3
+    ],
+    [
+     81,
+     1
+    ],
+    [
+     87,
+     1
+    ],
+    [
+     90,
+     5
+    ],
+    [
+     96,
+     1
+    ],
+    [
+     99,
+     1
+    ],
+    [
+     102,
+     2
+    ],
+    [
+     105,
+     1
+    ],
+    [
+     108,
+     1
+    ],
+    [
+     114,
+     2
+    ],
+    [
+     117,
+     3
+    ]
+   ]
+  },
+  "10-K": {
+   "n": 7795,
+   "p5": 43.0,
+   "median": 60.0,
+   "p95": 90.0,
+   "hist": [
+    [
+     18,
+     1
+    ],
+    [
+     24,
+     2
+    ],
+    [
+     27,
+     17
+    ],
+    [
+     30,
+     9
+    ],
+    [
+     33,
+     42
+    ],
+    [
+     36,
+     51
+    ],
+    [
+     39,
+     157
+    ],
+    [
+     42,
+     162
+    ],
+    [
+     45,
+     266
+    ],
+    [
+     48,
+     398
+    ],
+    [
+     51,
+     411
+    ],
+    [
+     54,
+     1066
+    ],
+    [
+     57,
+     1003
+    ],
+    [
+     60,
+     947
+    ],
+    [
+     63,
+     216
+    ],
+    [
+     66,
+     337
+    ],
+    [
+     69,
+     497
+    ],
+    [
+     72,
+     564
+    ],
+    [
+     75,
+     464
+    ],
+    [
+     78,
+     48
+    ],
+    [
+     81,
+     195
+    ],
+    [
+     84,
+     152
+    ],
+    [
+     87,
+     297
+    ],
+    [
+     90,
+     367
+    ],
+    [
+     93,
+     6
+    ],
+    [
+     96,
+     9
+    ],
+    [
+     99,
+     6
+    ],
+    [
+     102,
+     4
+    ],
+    [
+     105,
+     63
+    ],
+    [
+     108,
+     2
+    ],
+    [
+     111,
+     1
+    ],
+    [
+     117,
+     6
+    ],
+    [
+     120,
+     3
+    ]
+   ]
+  }
+ },
+ "names": {
+  "captures": 515,
+  "changes": 1213,
+  "reverted": 803,
+  "symbols": 480,
+  "peak_days": [
+   [
+    "20151216",
+    190
+   ],
+   [
+    "20151217",
+    190
+   ],
+   [
+    "20151230",
+    193
+   ],
+   [
+    "20151231",
+    194
+   ]
+  ]
+ }
+}
