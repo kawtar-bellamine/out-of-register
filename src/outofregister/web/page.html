@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Out of register</title>
+<meta name="description" content="Three market data vendors printed on top of each other. Where they agree the ink is black. Where one is wrong, its colour shows.">
+<style>
+@font-face{font-family:Archivo;src:url(data:font/woff2;base64,__FONT__) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+:root{--c:#00a3da;--m:#e2007a;--y:#ffd500;--paper:#fbfbfc;--ink:#17171b;--soft:#5c5e68;--line:#d9dbe1;--bad:#c2410c;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit;text-underline-offset:3px}
+h2{font-size:clamp(28px,3.6vw,46px);line-height:1.06;font-weight:800;font-stretch:112%;letter-spacing:-.022em;margin:0 0 22px;max-width:20ch;text-wrap:balance}
+h3{font-size:18px;font-weight:700;margin:0 0 6px;line-height:1.3}
+section{padding:92px 0 0}
+.small{font-size:14.5px;line-height:1.5;color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,7fr);gap:56px;align-items:start}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+
+/* the title is printed three times */
+header.wrap{padding-top:64px}
+.title{position:relative;margin:0 0 26px -.04em;font-weight:900;font-stretch:125%;font-size:clamp(46px,9.7vw,133px);line-height:.9;letter-spacing:-.045em;isolation:isolate}
+.title span{display:block;mix-blend-mode:multiply;will-change:transform;white-space:nowrap}
+.title span+span{position:absolute;inset:0}
+.title .pc{color:var(--c)}.title .pm{color:var(--m)}.title .py{color:var(--y)}
+.lede{font-size:clamp(19px,2vw,25px);line-height:1.38;max-width:46ch;font-weight:450;margin-bottom:0}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px;align-items:end}
+.top .small{margin:0}
+
+/* sheet */
+.sheet{position:relative;margin-top:44px}
+.sheet canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y}
+.reg{position:absolute;width:22px;height:22px}
+.years{display:flex;justify-content:space-between;font-size:13.5px;color:var(--soft);padding:8px 0 0;position:relative;height:28px}
+.years span{position:absolute;transform:translateX(-50%)}
+#loupe{position:absolute;width:190px;height:190px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .15s;border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--ink),0 18px 40px -12px rgba(20,20,40,.55);background:#17171b;overflow:hidden}
+#loupe canvas{width:100%;height:100%}
+#tip{position:absolute;pointer-events:none;opacity:0;background:var(--paper);border:1.5px solid var(--ink);padding:7px 11px;font-size:14px;line-height:1.35;white-space:nowrap;transition:opacity .15s}
+.key{display:flex;flex-wrap:wrap;gap:10px 26px;margin:18px 0 0;padding:0;list-style:none;font-size:15px}
+.key li{display:flex;align-items:center;gap:9px}
+.sw{width:18px;height:18px;flex:none}
+
+/* evidence */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+button,select{font:inherit;font-size:15px;color:var(--ink);background:none;border:1.5px solid var(--line);padding:7px 13px;cursor:pointer;border-radius:0}
+button:hover,select:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.find{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 26px;font-size:15px}
+.find select{padding:7px 9px;max-width:100%}
+.case{border-top:3px solid var(--ink);padding-top:22px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4.3fr);gap:48px}
+.case h3{font-size:25px;font-stretch:108%;font-weight:800;letter-spacing:-.01em}
+.case svg{width:100%;height:auto;display:block;overflow:visible}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:600;text-align:left;color:var(--soft);font-size:14px;vertical-align:bottom}
+th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right}
+.hit{display:inline-block;padding-bottom:4px;font-weight:800;box-shadow:inset 0 -3px 0 currentColor}
+.hit.kaggle{box-shadow:inset 0 -4px 0 var(--m)}.hit.google{box-shadow:inset 0 -4px 0 var(--c)}.hit.yahoo{box-shadow:inset 0 -4px 0 var(--y)}
+.hit.open{box-shadow:inset 0 -4px 0 #b9bcc6}
+.dot{display:inline-block;width:11px;height:11px;margin-right:8px;vertical-align:-1px}
+.verdict{font-size:18px;line-height:1.45;margin:4px 0 18px}
+
+/* charts */
+svg text{font-family:Archivo,system-ui,sans-serif;font-size:14px;fill:var(--ink)}
+svg .mute{fill:var(--soft)}
+.scroll{overflow-x:auto}
+.bars{display:grid;gap:16px}
+.meter{position:relative;height:10px;background:#eceef2;min-width:70px}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.hint{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--paper);font-size:14px;padding:6px 10px;opacity:0;max-width:280px;line-height:1.35}
+ul.plain{margin:0;padding:0 0 0 1.1em;max-width:66ch}
+ul.plain li{margin:0 0 .6em}
+pre{background:#eef0f4;padding:18px 20px;font-size:14.5px;line-height:1.6;overflow-x:auto;margin:0 0 1em}
+footer{margin:100px 0 0;padding:26px 0 60px;border-top:3px solid var(--ink)}
+@media(max-width:860px){
+ .wrap{padding:0 18px}.top,.split,.case{grid-template-columns:minmax(0,1fr);gap:26px}section{padding-top:68px}
+ header.wrap{padding-top:40px}.title span{white-space:normal}.title{font-size:clamp(50px,18.2vw,120px)}svg text{font-size:21px}#bench svg text{font-size:14px}
+ #loupe{width:140px;height:140px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1 class="title" aria-label="Out of register"><span class="py" aria-hidden="true">Out of register</span><span class="pc" aria-hidden="true">Out of register</span><span class="pm" aria-hidden="true">Out of register</span></h1>
+  <div class="top">
+    <p class="lede">Three vendors publish the same stock prices. Print them on top of each other in cyan, magenta and yellow. Where they agree, the ink is black. Where one is wrong, its colour shows.</p>
+    <p class="small" id="scope"></p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="sheet" id="sheet">
+    <canvas id="map" tabindex="0" role="img" aria-label="Sheet of all companies by trading day. Coloured marks are disputed days. Use the company and day lists below to open any of them."></canvas>
+    <div id="loupe" aria-hidden="true"><canvas width="380" height="380"></canvas></div>
+    <div id="tip" role="status"></div>
+    <div class="years" id="years"></div>
+  </div>
+  <ul class="key" id="key"></ul>
+</div>
+
+<section id="evidence"><div class="wrap">
+  <h2>Open any mark and see the evidence</h2>
+  <div class="pick" id="pick" role="group" aria-label="Chosen cases"></div>
+  <div class="find"><label for="co">Or any disputed day:</label><select id="co" aria-label="Company"></select><select id="dy" aria-label="Day"></select></div>
+  <div class="case"><div id="plot"></div><div id="facts" aria-live="polite"></div></div>
+</div></section>
+
+<section><div class="wrap split">
+  <div><h2 id="futh"></h2><div id="futp"></div></div>
+  <div id="offsets"></div>
+</div></section>
+
+<section><div class="wrap split">
+  <div><h2>Two against one is not always a vote</h2><div id="votep"></div></div>
+  <div><div id="kin"></div></div>
+</div>
+<div class="wrap" style="padding-top:44px"><h3>Known faults planted in clean rows: who gets blamed?</h3><p class="small" id="benchnote"></p><div class="scroll" id="bench"></div></div></section>
+
+<section><div class="wrap">
+  <div class="split" style="margin-bottom:30px"><h2>The same ticker can be another company</h2><div id="tickp"></div></div>
+  <div class="scroll" id="tick"></div>
+</div></section>
+
+<section><div class="wrap split">
+  <div><h2>Most alarms are false. The rest deserve an answer.</h2><div id="alarmp"></div></div>
+  <div id="alarm"></div>
+</div></section>
+
+<section><div class="wrap split">
+  <div><h2>A number has a date of birth</h2><div id="lagp"></div></div>
+  <div id="lag"></div>
+</div></section>
+
+<section><div class="wrap split">
+  <div><h2>Does it matter?</h2><div id="costp"></div></div>
+  <div class="scroll" id="cost"></div>
+</div></section>
+
+<section><div class="wrap split">
+  <div><h2>What this does not say</h2></div>
+  <ul class="plain" id="limits"></ul>
+</div></section>
+
+<footer><div class="wrap small" id="foot"></div></footer>
+<div class="hint" id="hint" role="tooltip"></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const P=JSON.parse(document.getElementById("data").textContent),S=P.summary,$=s=>document.querySelector(s);
+const C={kaggle:"#e2007a",yahoo:"#ffd500",google:"#00a3da"},NAME={kaggle:"Kaggle file",yahoo:"Yahoo",google:"Google"},V=["kaggle","yahoo","google"],F=["open","high","low","close"],INK="#17171b";
+const fmt=n=>Number(n).toLocaleString("en-US"),MON="January February March April May June July August September October November December".split(" ");
+const day=s=>{const[y,m,d]=s.split("-").map(Number);return `${d} ${MON[m-1]} ${y}`},shortDay=s=>{const[,m,d]=s.split("-").map(Number);return `${d} ${MON[m-1].slice(0,3)}`};
+const px=v=>v==null?"none":v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:3});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const A=S.arbitration,M=S.moved,W=S.witness;
+
+/* title: drifts into register once, then follows the pointer over it */
+(()=>{const t=$(".title"),[y,c,m]=t.children,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const set=(k,a)=>{c.style.transform=`translate(${-.052*k*Math.cos(a)}em,${.03*k*Math.sin(a+.6)}em)`;m.style.transform=`translate(${.05*k*Math.cos(a+.5)}em,${-.034*k*Math.sin(a+1)}em)`;y.style.transform=`translate(${.012*k}em,${.036*k}em)`};
+ set(still?.45:1,0);if(still)return;const t0=performance.now();let settled=false;
+ (function go(now){const u=Math.min(1,Math.max(0,(now-t0-500)/1700)),e=1-Math.pow(1-u,4);set(1-.9*e,0);u<1?requestAnimationFrame(go):settled=true})(t0);
+ t.addEventListener("pointermove",e=>{if(!settled)return;const r=t.getBoundingClientRect();set(.1+1.2*Math.abs((e.clientX-r.left)/r.width-.5)*2,(e.clientY-r.top)/r.height)});
+ t.addEventListener("pointerleave",()=>settled&&set(.1,0));
+})();
+$("#scope").textContent=`${A.symbols} large US companies, ${fmt(P.days.length)} trading days from ${day(S.period[0])} to ${day(S.period[1])}, four prices a day. ${fmt(A.cells)} cells compared, ${fmt(A.disputed)} in dispute.`;
+
+/* the sheet */
+const dIx=new Map(P.days.map((d,i)=>[d,i])),sIx=new Map(P.order.map((s,i)=>[s,i])),span=new Map(P.present.map(p=>[p[0],p]));
+const cell=new Map();P.disputes.forEach(r=>cell.set(sIx.get(r[0])*4096+dIx.get(r[1]),r));
+const VC={k:C.kaggle,y:C.yahoo,g:C.google,"-":"#ffffff"};
+const colour=r=>{const b=r[2].map(v=>v[2]);return VC[["k","g","y"].find(v=>b.includes(v))||"-"]};
+const nd=P.days.length,ns=P.order.length,Z=2,map=$("#map"),g=map.getContext("2d");map.width=nd*Z;map.height=ns*Z;
+g.fillStyle="#eceef2";g.fillRect(0,0,map.width,map.height);g.fillStyle=INK;
+P.order.forEach((s,i)=>{const[,a,z]=span.get(s);g.fillRect(a*Z,i*Z,(z-a+1)*Z,Z)});
+for(const pass of["-","c"])cell.forEach((r,k)=>{const col=colour(r),u=col==="#ffffff";if((pass==="-")!==u)return;const x=k%4096,y=Math.floor(k/4096);g.fillStyle=u?"#a9acb8":col;g.fillRect(x*Z-(u?0:.5),y*Z-(u?0:.5),u?3:4,u?3:3.5)});
+P.days.forEach((d,i)=>{if(i===0||d.slice(0,4)!==P.days[i-1].slice(0,4)){const e=document.createElement("span");e.textContent=d.slice(0,4);e.style.left=`${Math.max(1.6,100*i/nd)}%`;$("#years").append(e)}});
+$("#key").innerHTML=[[INK,"all vendors agree"],[C.kaggle,"Kaggle file is wrong"],[C.google,"Google is wrong"],[C.yahoo,"Yahoo is wrong"],["#a9acb8","they differ and no evidence settles it"],["#eceef2","no price that day"]].map(([c,t])=>`<li><span class="sw" style="background:${c};${c==="#eceef2"?"box-shadow:inset 0 0 0 1px #b9bcc6":""}"></span>${t}</li>`).join("");
+const lp=$("#loupe"),lg=lp.firstElementChild.getContext("2d"),tip=$("#tip"),sheet=$("#sheet");
+function at(e){const r=map.getBoundingClientRect();return[Math.min(nd-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*nd))),Math.min(ns-1,Math.max(0,Math.floor((e.clientY-r.top)/r.height*ns))),r]}
+function near(x,y){for(let q=0;q<4;q++)for(let i=-q;i<=q;i++)for(let j=-q;j<=q;j++){const r=cell.get((y+j)*4096+x+i);if(r&&x+i>=0&&x+i<nd)return r}}
+function lens(e){const[x,y,r]=at(e),n=15,s=380/n,h=(n-1)/2;lg.fillStyle="#eceef2";lg.fillRect(0,0,380,380);
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){const X=x+i-h,Y=y+j-h;if(X<0||Y<0||X>=nd||Y>=ns)continue;const p=span.get(P.order[Y]);const q=cell.get(Y*4096+X);let c=q?colour(q):(X>=p[1]&&X<=p[2]?INK:"#eceef2");if(c==="#ffffff")c="#a9acb8";lg.fillStyle=c;lg.fillRect(i*s+.8,j*s+.8,s-1.6,s-1.6)}
+ const hit=near(x,y),L=e.clientX-r.left,T=e.clientY-r.top,sz=lp.offsetWidth;lp.style.left=`${L-sz/2}px`;lp.style.top=`${T-sz-14}px`;lp.style.opacity=1;
+ tip.textContent=hit?`${hit[0]}, ${day(hit[1])}. Click to open.`:`${P.order[y]}, ${day(P.days[x])}`;tip.style.opacity=1;
+ tip.style.left=`${Math.min(Math.max(0,L-tip.offsetWidth/2),r.width-tip.offsetWidth)}px`;tip.style.top=`${T+18}px`}
+map.addEventListener("pointermove",lens);map.addEventListener("pointerleave",()=>{lp.style.opacity=tip.style.opacity=0});
+map.addEventListener("click",e=>{const[x,y]=at(e),r=near(x,y);if(r){open(r[0],r[1]);$("#evidence").scrollIntoView()}});
+
+/* evidence */
+const feat=new Map(P.cases.map(c=>[c.sym+c.date,c])),byCo=new Map();P.disputes.forEach(r=>{byCo.has(r[0])||byCo.set(r[0],[]);byCo.get(r[0]).push(r)});
+const co=$("#co"),dy=$("#dy");co.innerHTML=[...byCo.keys()].sort().map(s=>`<option>${esc(s)}</option>`).join("");
+const fillDays=()=>{dy.innerHTML=byCo.get(co.value).map(r=>`<option value="${r[1]}">${day(r[1])}</option>`).join("")};
+co.onchange=()=>{fillDays();open(co.value,dy.value)};dy.onchange=()=>open(co.value,dy.value);
+P.cases.forEach(c=>{const b=document.createElement("button");b.textContent=`${c.sym}, ${day(c.date)}`;b.dataset.k=c.sym+c.date;b.onclick=()=>open(c.sym,c.date);$("#pick").append(b)});
+const WHO={k:"kaggle",y:"yahoo",g:"google"};
+const tied=(r,f,v)=>{const j=F.indexOf(f),a=r[3][V.indexOf(v)][j];return V.filter((q,i)=>r[3][i]&&Math.abs(r[3][i][j]-a)<.011)};
+function sentence(r){const why=[...new Set(r[2].map(v=>v.slice(1)))],out=[];
+ for(const w of why){const fs=r[2].filter(v=>v.slice(1)===w).map(v=>({o:"open",h:"high",l:"low",c:"close"}[v[0]])),ws=WHO[w[1]]?(w[0]==="m"?[WHO[w[1]]]:tied(r,fs[0],WHO[w[1]])):[],v=ws.map(q=>NAME[q]).join(" and "),list=fs.length>1?fs.slice(0,-1).join(", ")+" and "+fs.at(-1):fs[0];
+  if(w[0]==="m"){const n=P.days.indexOf(r[4])-P.days.indexOf(r[1]);out.push(`The ${v} row is not this day at all. Its prices are those of ${day(r[4])}, ${n} trading session${n>1?"s":""} later.`)}
+  else if(w[0]==="i")out.push(`The ${v} ${list} cannot be right: it breaks the day's own range, on which two unrelated vendors agree.`);
+  else if(w[0]==="p")out.push(`The ${v} ${list} sits far outside everything else known about that day.`);
+  else if(w[0]==="o")out.push(`The ${v} ${list} stands alone against two vendors with no common source.`);
+  else out.push(`The vendors differ on the ${list} and nothing in the data settles it. The value is withheld, not averaged.`)}
+ return out.join(" ")}
+function bar(x,b,c,w,Y){if(!b||b.some(v=>v==null))return"";const[o,h,l,k]=b,t=Math.max(2,w*.34);return`<g fill="${c}" style="mix-blend-mode:multiply"><rect x="${x-t/2}" y="${Y(h)}" width="${t}" height="${Math.max(2,Y(l)-Y(h))}"/><rect x="${x-w}" y="${Y(o)-t/2}" width="${w}" height="${t}"/><rect x="${x}" y="${Y(k)-t/2}" width="${w}" height="${t}"/></g>`}
+function plot(sym,date,r){const c=feat.get(sym+date),Wd=720,H=430,T=26,B=40,R=8,Lm=62;let days,rows,i0;
+ if(c){days=c.dates;i0=c.at;rows=V.map(v=>c[v])}else{days=[date];i0=0;rows=r[3].map(b=>b?[b]:null)}
+ const all=rows.flat().filter(Boolean).flat().filter(v=>v!=null);let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;
+ const Y=v=>T+(hi-v)/(hi-lo)*(H-T-B),step=(Wd-Lm-R)/days.length,X=i=>Lm+step*(i+.5),w=c?Math.min(10,step*.36):90;let s="";
+ const raw=(hi-lo)/4,mag=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(k=>k*mag).find(k=>k>=raw);
+ for(let v=Math.ceil(lo/st)*st;v<hi;v+=st)s+=`<line x1="${Lm}" x2="${Wd-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6e8ed"/><text class="mute" x="${Lm-10}" y="${Y(v)+5}" text-anchor="end">${v.toFixed(st<1?1:0)}</text>`;
+ if(c)s+=`<rect x="${X(i0)-step/2}" y="${T-10}" width="${step}" height="${H-T-B+18}" fill="#eceef2"/>`;
+ s+=`<g style="isolation:isolate">`;[1,2,0].forEach(vi=>rows[vi]&&rows[vi].forEach((b,i)=>s+=bar(X(i),b,C[V[vi]],w,Y)));s+=`</g>`;
+ days.forEach((d,i)=>{if(!c||i===i0||i%5===0&&Math.abs(i-i0)>2)s+=`<text x="${X(i)}" y="${H-12}" text-anchor="middle" ${i===i0?'font-weight="700"':'class="mute"'}>${shortDay(d)}</text>`});
+ if(c&&c.offset){const a=X(i0),b=X(i0+c.offset),k=rows[0][i0],y=Y(k[1])-8,top=Math.max(2,y-34-Math.abs(c.offset)*3);s+=`<path d="M${b} ${Y(rows[1][i0+c.offset][1])-8}C${b} ${top} ${a} ${top} ${a} ${y}" fill="none" stroke="${INK}" stroke-width="1.8" marker-end="url(#ar)"/>`}
+ $("#plot").innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Daily price bars of each vendor around ${day(date)}, printed on top of each other"><defs><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${INK}"/></marker></defs>${s}</svg><p class="small" style="margin-top:10px">${rows[2]?"Black: three vendors agree. Green: Google and Yahoo agree without the Kaggle file.":"Google does not cover this company. Two plates only, so agreement prints red."} Left tick is the open, right tick the close.</p>`}
+function open(sym,date){const r=byCo.get(sym)?.find(q=>q[1]===date);if(!r)return;
+ if(co.value!==sym||!dy.options.length){co.value=sym;fillDays()}dy.value=date;document.querySelectorAll("#pick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===sym+date));
+ plot(sym,date,r);const bad={};r[2].forEach(v=>bad[{o:"open",h:"high",l:"low",c:"close"}[v[0]]]=WHO[v[2]]||"open");
+ $("#facts").innerHTML=`<h3>${esc(sym)}, ${day(date)}</h3><p class="verdict">${sentence(r)}</p><table><thead><tr><th></th>${F.map(f=>`<th class="n">${f}</th>`).join("")}</tr></thead><tbody>${V.map((v,i)=>r[3][i]?`<tr><td><span class="dot" style="background:${C[v]}"></span>${NAME[v]}</td>${F.map((f,j)=>`<td class="n"><span class="${bad[f]&&bad[f]!=="open"&&r[3][V.indexOf(bad[f])]&&(bad[f]===v||r[2].some(q=>q[1]==="i"&&({o:"open",h:"high",l:"low",c:"close"})[q[0]]===f)&&tied(r,f,bad[f]).includes(v))?"hit "+v:bad[f]==="open"?"hit open":""}">${px(r[3][i][j])}</span></td>`).join("")}</tr>`:"").join("")}</tbody></table><p class="small" style="margin-top:12px">Prices are shown at the Kaggle file's level, after splits. Underlined: blamed. Grey underline: withheld.</p>`}
+
+/* small chart helpers */
+const hint=$("#hint");document.addEventListener("pointermove",e=>{const t=e.target.closest?.("[data-h]");if(!t){hint.style.opacity=0;return}hint.textContent=t.dataset.h;hint.style.opacity=1;hint.style.left=Math.min(innerWidth-hint.offsetWidth-8,e.clientX+14)+"px";hint.style.top=e.clientY+16+"px"});
+
+/* rows from the future */
+$("#futh").textContent=`${M.from_future} rows come from the future. ${M.from_past===0?"None comes":M.from_past+" come"} from the past.`;
+$("#futp").innerHTML=`<p>When a row disagrees, its four prices are searched for in the other vendor's calendar, 120 sessions either side. In ${fmt(M.rows)} rows of the Kaggle file, covering ${M.symbols} companies, they are found on a later day.</p><p>On ${day(M.by_day[0][0])}, ${M.by_day[0][2]} companies carry the next session's prices. On ${day(M.by_day[1][0])}, ${M.by_day[1][2]} companies carry prices from ${M.by_day[1][1]} sessions ahead. A model trained on those rows has read tomorrow's paper.</p><p>Volume was kept out of the search and used as a check: in ${(100*M.volume_agrees).toFixed(0)}% of these rows, the volume also matches the later day within 2%. ${M.self_repeats} rows can be caught inside the file alone, because the next day repeats them exactly.</p>`;
+(()=>{const m=new Map(M.offsets),Wd=700,H=360,b=300,x=o=>30+(o+20)*16,max=Math.max(...m.values());let s="";
+ const far=M.offsets.filter(q=>q[0]>20),fn=far.reduce((a,q)=>a+q[1],0);for(let o=-20;o<=20;o++){const n=m.get(o)||0,h=n?Math.max(3,n/max*240):0;if(n)s+=`<rect x="${x(o)-6}" y="${b-h}" width="12" height="${h}" fill="${C.kaggle}"/>`;s+=`<rect data-h="${n} rows, ${o===0?"the right day":Math.abs(o)+" session"+(Math.abs(o)>1?"s":"")+(o>0?" later":" earlier")}" x="${x(o)-8}" y="40" width="16" height="${b-40}" fill="transparent"/>`;if(n>20)s+=`<text x="${x(o)}" y="${b-h-8}" text-anchor="middle" font-weight="700">${n}</text>`}
+ s+=`<line x1="20" x2="690" y1="${b}" y2="${b}" stroke="${INK}" stroke-width="1.5"/><line x1="${x(0)}" x2="${x(0)}" y1="40" y2="${b+8}" stroke="${INK}" stroke-width="1.5"/>`;
+ [-20,-10,10,20].forEach(o=>s+=`<text class="mute" x="${x(o)}" y="${b+24}" text-anchor="middle">${Math.abs(o)} ${o<0?"earlier":"later"}</text>`);s+=`<text x="${x(0)}" y="${b+24}" text-anchor="middle" font-weight="700">date in the file</text><text class="mute" x="${x(-10)}" y="${b-20}" text-anchor="middle">${M.from_past?M.from_past+" found on an earlier day":"no row found on an earlier day"}</text>`;if(fn)s+=`<text class="mute" x="${x(20)+6}" y="${b-20}" text-anchor="end">${fn} more, up to ${Math.max(...far.map(q=>q[0]))} later</text>`;
+ $("#offsets").innerHTML=`<h3>Where the prices of a misdated row really belong, in trading sessions</h3><svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Histogram of offsets: all are later days">${s}</svg>`})();
+
+/* witnesses */
+(()=>{const h=W.hat,e=h.identical_to_the_share,n=h.noise_pct,p=v=>(100*v).toFixed(1)+"%";
+ $("#votep").innerHTML=`<p>The usual rule keeps the value two vendors out of three agree on. It assumes three independent witnesses.</p><p>Volume tells the truth about that. Google and the Kaggle file report the same number of shares, to the last share, on ${p(e["google=kaggle"])} of days. Independent counts do not do that. The likely reading is a common source, so when both contradict Yahoo it may be one voice speaking twice.</p><p>The three-cornered hat, used to rate atomic clocks without a perfect clock, points the same way. It turns the gaps between three vendors into the noise of each. For Google the answer is a variance below zero, which no real vendor can have. That is how the method says its witnesses are not independent.</p>`;
+ $("#kin").innerHTML=`<h3>Days on which two vendors report exactly the same volume</h3><table style="margin-bottom:34px"><tbody>${[["google=kaggle","Google and Kaggle file"],["yahoo=google","Yahoo and Google"],["yahoo=kaggle","Yahoo and Kaggle file"]].map(([k,t])=>`<tr><td style="width:44%">${t}</td><td><div class="meter"><i style="width:${100*e[k]}%"></i></div></td><td class="n" style="width:80px">${p(e[k])}</td></tr>`).join("")}</tbody></table><h3>Noise of each vendor's volume, if the three were independent</h3><table><tbody>${["yahoo","kaggle","google"].map(v=>`<tr><td style="width:44%"><span class="dot" style="background:${C[v]}"></span>${NAME[v]}</td><td>${n[v]==null?"variance below zero, so the assumption is false":n[v].toFixed(2)+"%"}</td></tr>`).join("")}</tbody></table><p class="small" style="margin-top:12px">${fmt(h.days)} company days covered by all three. Yahoo rounds volume to the hundred. Rounded the same way, the three shares are ${p(h.identical_to_the_hundred["google=kaggle"])}, ${p(h.identical_to_the_hundred["yahoo=google"])} and ${p(h.identical_to_the_hundred["yahoo=kaggle"])}.</p>`;
+ const B=S.bench.three,kinds=["future row","stale row","decimal slip","swapped digits","small nudge","shared future row","shared nudge"],txt={"future row":"A bar from a later day","stale row":"Yesterday's bar repeated","decimal slip":"Decimal point moved","swapped digits":"Two digits swapped","small nudge":"Price off by 0.2% to 2%","shared future row":"Later bar, in Google and Kaggle","shared nudge":"Same wrong price in Google and Kaggle"};
+ const col={right:INK,withheld:"#b9bcc6",wrong:"#c2410c"},get=(m,k)=>B.find(r=>r.method===m&&r.kind===k);let s="",y=54;const X0=290,ww=330,gapx=60;
+ s+=`<text x="${X0}" y="22" font-weight="700">Majority of three</text><text x="${X0+ww+gapx}" y="22" font-weight="700">This project</text>`;
+ kinds.forEach((k,i)=>{if(i===5)y+=20;s+=`<text x="0" y="${y+15}">${txt[k]}</text>`;["majority","evidence"].forEach((m,j)=>{const r=get(m,k);let x=X0+j*(ww+gapx);["right","withheld","wrong"].forEach(q=>{const w=r[q]/r.cells*ww;if(w>.4){s+=`<rect data-h="${fmt(r[q])} of ${fmt(r.cells)} cells ${q==="right"?"blamed the guilty vendor":q==="wrong"?"blamed an innocent vendor":"withheld"}" x="${x}" y="${y}" width="${Math.max(1,w-2)}" height="20" fill="${col[q]}"/>`;if(w>46)s+=`<text x="${x+8}" y="${y+15}" style="fill:${q==="withheld"?INK:"#fff"}">${(100*r[q]/r.cells).toFixed(r[q]===r.cells?0:1)}%</text>`}x+=w})});y+=34});
+ $("#bench").innerHTML=`<svg viewBox="0 0 1020 ${y+6}" style="width:100%;min-width:760px" role="img" aria-label="Share of planted faults attributed to the right vendor, withheld, or to the wrong vendor">${s}</svg><ul class="key"><li><span class="sw" style="background:${INK}"></span>guilty vendor blamed</li><li><span class="sw" style="background:#b9bcc6"></span>withheld</li><li><span class="sw" style="background:#c2410c"></span>innocent vendor blamed</li></ul>`;
+ const u=get("evidence","untouched cells blamed");$("#benchnote").textContent=`${fmt(S.bench.rows_three)} rows on which all three agree, ${S.bench.seeds} runs. When a fault is unique to one vendor, the majority is right every time. When two vendors share it, the majority is wrong every time. The evidence rules give up some easy verdicts to avoid that. ${u.wrong===0?"No":fmt(u.wrong)} untouched cell${u.wrong===1?" was":"s were"} blamed out of ${fmt(u.cells)}.`})();
+
+/* tickers */
+(()=>{const I=S.identity;$("#tickp").innerHTML=`<p>The Kaggle file uses the tickers of 2018 for the whole past. ACE bought Chubb in 2016 and took its name, so before that date CB means ACE in this file and the old Chubb at Yahoo. Joined on ticker and date, they mix two companies.</p><p>Daily returns work as a fingerprint. Matched against about 6,000 US listings, ${I.other_ticker} tickers turn out to follow another symbol, on ${Math.round(100*Math.min(...P.tickers.map(t=>t.share)))}% of days or more. Most of these company names, compared as text, have nothing in common. BRK.B and BF.B are missing from the Yahoo captures, and the method says so: their best candidate shares ${Math.round(100*I.strongest_non_match)}% of days.</p>`;
+ $("#tick").innerHTML=`<table style="min-width:860px"><thead><tr><th>Ticker in Kaggle file</th><th>Company it names</th><th>Prices really belong to</th><th>Until</th><th style="width:150px">Returns shared</th><th></th><th style="width:150px">Names alike</th><th></th></tr></thead><tbody>${P.tickers.map(t=>`<tr><td><b>${t.sym}</b></td><td>${esc(t.company_in_index_list||t.name_by_ticker||"")}</td><td><b>${t.label}</b>, ${esc(t.name_by_prices)}</td><td>${t.to===S.period[1]?"end of data":day(t.to)}</td>${["share","text_similarity"].map(k=>`<td><div class="meter"><i style="width:${100*(t[k]??0)}%;${k==="share"?"":"background:#8b8e9b"}"></i></div></td><td class="n">${Math.round(100*(t[k]??0))}%</td>`).join("")}</tr>`).join("")}</tbody></table>`})();
+
+/* alarms */
+(()=>{const rows=[["Compared by ticker and date",A.naive,"splits, renamed tickers and real faults all look the same"],["After matching companies and price levels",A.disputed,`${S.levels.steps} split or dividend steps found from the data`],["After weighing the evidence",A.undecided,`${fmt(A.settled)} settled with a reason, the rest withheld`]];
+ $("#alarmp").innerHTML=`<p>One vendor rewrites the past after a split, another keeps the price as traded. Before anything can be called wrong, both must be at the same level.</p><p>What is left at the end is mostly the opening price: ${fmt(A.undecided_by_field[0][1])} of ${fmt(A.undecided)} cells. It clusters on a few days, ${A.undecided_top_days[0][2]} companies on ${day(A.undecided_top_days[0][0])}. In the ${W.open_outside_bar.cases} cases where Google and Kaggle oppose Yahoo alone on the open, both prices fit inside the day's range. A likely reason is that the first trade and the opening auction are two different numbers, and none of these files says which one it holds.</p><p>Those cells stay empty in the clean file, with the reason next to them.</p>`;
+ $("#alarm").innerHTML=`<h3>Cells that differ between vendors</h3><div class="bars" style="margin-top:18px">${rows.map(([t,n,d])=>`<div><div style="display:flex;justify-content:space-between;gap:16px"><span>${t}</span><b>${fmt(n)}</b></div><div style="height:34px;margin:5px 0 4px;background:${INK};width:${Math.max(.4,100*n/A.naive)}%"></div><div class="small">${d}</div></div>`).join("")}</div>`})();
+
+/* clocks */
+(()=>{const L=S.lag,R=S.revisions,N=S.names;$("#lagp").innerHTML=`<p>A quarterly report is dated by the end of its quarter. It is readable about ${L["10-Q"].median} days later, an annual report ${L["10-K"].median} days later. A study that joins on the end date trades on numbers nobody had.</p><p>The Yahoo prices were captured on the day and again the next trading day. Of ${fmt(R.rows)} pairs, ${fmt(R.price)} show a different price, but ${fmt(R.volume)} a different volume. Yesterday's volume is still a draft.</p><p>Names move too. Over ${N.captures} captures, ${fmt(N.changes)} company names changed and ${Math.round(100*N.reverted/N.changes)}% of the changes were undone later. On 16 December 2015 the list called a biotechnology fund “iShares Global 100 ETF”, and took it back the next day.</p>`;
+ const Wd=700,H=370,b=310,x=d=>40+d*5.1,mx=Math.max(...["10-Q","10-K"].map(t=>Math.max(...L[t].hist.map(h=>h[1]/L[t].n))));let s="";
+ [["10-Q",INK,.92],["10-K","#8b8e9b",.92]].forEach(([t,c,o])=>L[t].hist.forEach(([d,n])=>{const h=n/L[t].n/mx*230;s+=`<rect data-h="${t}: ${fmt(n)} reports first seen ${d} to ${d+2} days after the period" x="${x(d)+(t==="10-K"?7.2:0)}" y="${b-h}" width="6.6" height="${h}" fill="${c}"/>`}));
+ s+=`<line x1="${x(0)}" x2="690" y1="${b}" y2="${b}" stroke="${INK}" stroke-width="1.5"/><line x1="${x(0)}" x2="${x(0)}" y1="50" y2="${b+8}" stroke="${INK}" stroke-width="1.5"/><text x="${x(0)+8}" y="62">the date written on the report</text>`;[30,60,90,120].forEach(d=>s+=`<text class="mute" x="${x(d)}" y="${b+24}" text-anchor="middle">${d} days</text>`);
+ $("#lag").innerHTML=`<h3>Days between the end of the period and the first capture of the report</h3><svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Histogram of publication delay for quarterly and annual reports">${s}</svg><ul class="key" style="margin-top:4px"><li><span class="sw" style="background:${INK}"></span>quarterly reports, ${fmt(L["10-Q"].n)}</li><li><span class="sw" style="background:#8b8e9b"></span>annual reports, ${fmt(L["10-K"].n)}</li></ul>`})();
+
+/* cost */
+(()=>{const c=S.cost,f=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(3);$("#costp").innerHTML=`<p>A plain question was asked of both files: does today's return rank tomorrow's? The table gives the daily rank correlation, with tomorrow measured by Yahoo.</p><p>Over ${fmt(c.days)} days the average hardly moves, ${f(c.mean_raw)} against ${f(c.mean_gold)}. An average check would pass this file. On the worst day the sign flips. This is a measure of damage, not a trading idea.</p>`;
+ $("#cost").innerHTML=`<table><thead><tr><th>Day</th><th class="n">Kaggle file as published</th><th class="n">After the verdicts</th></tr></thead><tbody>${c.worst.map(r=>`<tr><td>${day(r[0])}</td><td class="n">${f(r[1])}</td><td class="n"><b>${f(r[2])}</b></td></tr>`).join("")}<tr><td><b>All ${fmt(c.days)} days</b></td><td class="n">${f(c.mean_raw)}</td><td class="n"><b>${f(c.mean_gold)}</b></td></tr></tbody></table>`})();
+
+$("#limits").innerHTML=[`The vendors are judged through public copies: daily Yahoo captures kept by the pystock project, Google Finance prices saved by another public project, and the S&amp;P 500 five-year file from Kaggle. A fault may come from the copy.`,`Google covers ${P.three} companies only. Elsewhere there are two witnesses, so a small unexplained gap is withheld.`,`If two vendors agree on a wrong price, nothing here will notice.`,`The planted faults resemble the real ones found first, so the benchmark measures the rules on faults they were built for.`,`${S.levels.unsettled.map(u=>u.sym).join(", ")} never settle at one level against Yahoo and are left out of the sheet.`].map(t=>`<li>${t}</li>`).join("");
+$("#foot").innerHTML=`Code, tests and results: <a href="__REPO__">${"__REPO__".replace("https://","")}</a>. Raw vendor files are not redistributed; one command downloads them at fixed versions. Type set in Archivo, SIL Open Font License.`;
+open(P.cases[0].sym,P.cases[0].date);
+</script>
+</body></html>
